@@ -1,9 +1,6 @@
-package com.example.SuppliersModule.dto;
+package com.example.supplier.dto;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -20,26 +17,25 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 public class SupplierDto {
-    private int id;
     @NotNull
     @Column(nullable = false)
-    private String supplier_name;
+    private String supplierName;
     @NotNull
     @Column(nullable = false,unique = true)
-    private String supplier_code;
+    private String supplierCode;
     @Email(message = "provide a valid Email")
     @NotNull
     @Column(nullable = false)
-    private String contact_email;
+    private String contactEmail;
+    @Min(1)
     @Max(5)
-    private int rating;
+    private Integer rating;
     //have to add
-    private String gst_number;
+    private String gstNumber;
     @ColumnDefault("true")
-    private boolean is_active;
-    private LocalDate created_at;
-    private LocalDate last_modified_at;
-    private String Created_by;
-    private String last_modified_by;
-
+    private Boolean active;
+    private LocalDate createdAt;
+    private LocalDate lastModifiedAt;
+    private Long createdBy;
+    private Long lastModifiedBy;
 }

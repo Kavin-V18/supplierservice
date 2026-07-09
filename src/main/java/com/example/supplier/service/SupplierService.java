@@ -1,5 +1,5 @@
-package com.example.SuppliersModule.service;
-import com.example.SuppliersModule.dto.SupplierDto;
+package com.example.supplier.service;
+import com.example.supplier.dto.SupplierDto;
 import java.util.List;
 public interface SupplierService {
     SupplierDto createSupplierDto(SupplierDto supplierDto);
@@ -7,4 +7,5 @@ public interface SupplierService {
     List<SupplierDto> getAllSupplierDto();
     SupplierDto updateSupplierDto(int id, SupplierDto supplierDto);
     String deleteSupplierDto(int id);
+    SupplierDto patchSupplierDto(int id, SupplierDto supplierDto);
 }
